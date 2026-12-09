@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Férias + 13º 2026 — quanto vou receber? — ContaFeita</title>
+  <meta name="description" content="Calcule quanto você recebe nas férias (com o terço constitucional e o abono pecuniário) e no 13º salário 2026, já com INSS e IR. Com memória de cálculo.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O que é o terço de férias?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É um adicional de 1/3 sobre o salário das férias, garantido pela Constituição (art. 7º, XVII). Nas férias, você recebe o salário do período mais esse terço, já com INSS e Imposto de Renda descontados."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Vale a pena vender dias de férias?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Você pode vender 10 dias de férias, o chamado abono pecuniário, e receber 1/3 do salário a mais, sem INSS nem Imposto de Renda sobre esse valor. A venda só vale a partir de 20 dias de férias, porque o abono é de 1/3 dos 30 dias."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quando o 13º é pago e quando descontam INSS e Imposto de Renda?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O 13º é pago em duas parcelas, em novembro e dezembro, e os descontos de INSS e Imposto de Renda acontecem na segunda parcela. O 13º tem tributação exclusiva, e o redutor da Lei nº 15.270/2025 também se aplica a ele."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Trabalhei menos de 12 meses. Recebo o 13º integral?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não: o 13º é proporcional aos meses trabalhados no ano, na proporção de 1/12 do salário por mês. A fração de 15 dias ou mais no mês conta como mês cheio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "As férias também têm desconto de INSS e Imposto de Renda?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim: as férias e o terço têm INSS e Imposto de Renda, como um salário. A única parte sem desconto é o abono pecuniário, quando você vende dias de férias. Se as férias caírem no mesmo mês do salário, o Imposto de Renda do mês é calculado sobre a soma."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quando recebo o pagamento das férias?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As férias são pagas até 2 dias antes do início do descanso. O valor já vem com o terço incluído e com os descontos de INSS e Imposto de Renda."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpf7qli8iq");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Conta<span>Feita</span></a>
+      <nav class="site-nav" aria-label="Calculadoras">
+        <a href="../salario-liquido/">Salário líquido</a>
+        <a href="../clt-vs-pj/">CLT vs PJ</a>
+        <a href="../rescisao/">Rescisão</a>
+        <a href="../ferias-13/" aria-current="page">Férias + 13º</a>
+        <a href="../salario-minimo/">Salário mínimo</a>
+        <a href="../seguro-desemprego/">Seguro-desemprego</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">Calculadora · planejamento</p>
+      <h1>Férias + 13º — quanto vou receber?</h1>
+      <p class="lead">Nas férias você recebe o salário + 1/3. No 13º, um salário (ou a parte proporcional aos meses trabalhados no ano). Os dois têm INSS e IR — veja o valor líquido de cada um.</p>
+    </section>
+
+    <form class="card" id="form" novalidate>
+      <div class="grid-2">
+        <div class="field">
+          <label for="bruto">Salário bruto mensal</label>
+          <input type="text" id="bruto" inputmode="decimal" autocomplete="off" placeholder="Ex.: 4.000,00" aria-describedby="err-bruto">
+          <p class="field-error" id="err-bruto" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="meses">Meses trabalhados no ano <span class="hint">(para o 13º)</span></label>
+          <input type="number" id="meses" min="1" max="12" step="1" value="12" aria-describedby="err-meses">
+          <p class="field-error" id="err-meses" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="dias">Dias de férias <span class="hint">(de 1 a 30 — vale 11, 17, 23…)</span></label>
+          <input type="number" id="dias" min="1" max="30" step="1" value="30" aria-describedby="err-dias">
+          <p class="field-error" id="err-dias" role="alert"></p>
+        </div>
+      </div>
+      <div class="field check-row">
+        <label><input type="checkbox" id="abono"> Vender 10 dias de férias (abono pecuniário — 1/3 do salário, sem INSS nem IR; só vale a partir de 20 dias de férias)</label>
+      </div>
+      <div class="btn-row">
+        <button type="submit">Calcular férias e 13º</button>
+      </div>
+      <p class="small muted" style="margin-top:12px">Simplificação declarada: o cálculo considera o mês só com as férias (sem somar o salário do mesmo mês). Se as férias caírem junto com o salário, o IR do mês é calculado sobre a soma — o valor pode mudar.</p>
+    </form>
+
+    <section class="result" id="resultado" aria-live="polite">
+      <div class="result-hero">
+        <p class="label">Total líquido (férias + 13º)</p>
+        <p class="big num" id="r-total">—</p>
+        <p class="sub" id="r-sub">—</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Férias</h2>
+        <table class="lines">
+          <tbody id="tabela-ferias"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">13º salário</h2>
+        <table class="lines">
+          <tbody id="tabela-13"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Memória de cálculo</h2>
+        <div class="memoria"><ol id="memoria"></ol></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="btn-link">Copiar link deste cálculo</button>
+          <button type="button" class="btn-secondary" id="btn-print">Imprimir / salvar em PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Estimativa, não aconselhamento.</strong> O 13º é pago em duas parcelas (novembro e dezembro) e o desconto de INSS/IR acontece na segunda. As férias são pagas até 2 dias antes do descanso. A ContaFeita não presta consultoria jurídica ou contábil.
+    </div>
+
+    <section>
+      <h2>Perguntas frequentes</h2>
+      <details class="tabela">
+        <summary>O que é o terço de férias?</summary>
+        <p>É um adicional de 1/3 sobre o salário das férias, garantido pela Constituição (art. 7º, XVII). Nas férias, você recebe o salário do período mais esse terço, já com INSS e Imposto de Renda descontados.</p>
+      </details>
+      <details class="tabela">
+        <summary>Vale a pena vender dias de férias?</summary>
+        <p>Você pode vender 10 dias de férias, o chamado abono pecuniário, e receber 1/3 do salário a mais, sem INSS nem Imposto de Renda sobre esse valor. A venda só vale a partir de 20 dias de férias, porque o abono é de 1/3 dos 30 dias.</p>
+      </details>
+      <details class="tabela">
+        <summary>Quando o 13º é pago e quando descontam INSS e Imposto de Renda?</summary>
+        <p>O 13º é pago em duas parcelas, em novembro e dezembro, e os descontos de INSS e Imposto de Renda acontecem na segunda parcela. O 13º tem tributação exclusiva, e o redutor da Lei nº 15.270/2025 também se aplica a ele.</p>
+      </details>
+      <details class="tabela">
+        <summary>Trabalhei menos de 12 meses. Recebo o 13º integral?</summary>
+        <p>Não: o 13º é proporcional aos meses trabalhados no ano, na proporção de 1/12 do salário por mês. A fração de 15 dias ou mais no mês conta como mês cheio.</p>
+      </details>
+      <details class="tabela">
+        <summary>As férias também têm desconto de INSS e Imposto de Renda?</summary>
+        <p>Sim: as férias e o terço têm INSS e Imposto de Renda, como um salário. A única parte sem desconto é o abono pecuniário, quando você vende dias de férias. Se as férias caírem no mesmo mês do salário, o Imposto de Renda do mês é calculado sobre a soma.</p>
+      </details>
+      <details class="tabela">
+        <summary>Quando recebo o pagamento das férias?</summary>
+        <p>As férias são pagas até 2 dias antes do início do descanso. O valor já vem com o terço incluído e com os descontos de INSS e Imposto de Renda.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Fontes</h2>
+      <ul class="fontes">
+        <li>Férias e terço constitucional — Constituição Federal, art. 7º, XVII; CLT, arts. 129–145; abono pecuniário — CLT, art. 143.</li>
+        <li>13º salário — Lei nº 4.090/1962; fração de 15 dias ou mais conta como mês.</li>
+        <li>INSS (Portaria MPS/MF nº 13/2026) e IR (Lei nº 15.270/2025; Receita Federal, <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026">Tributação de 2026</a>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>ContaFeita</strong> — calculadoras trabalhistas e financeiras para CLT e MEI. Tabelas 2026.</p>
+      <p class="small">Os cálculos são feitos no seu navegador; seus valores não são enviados nem armazenados. O uso das páginas é medido de forma anônima (Microsoft Clarity).</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/engine.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/ferias.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "343d4d7bbc4f4754a0646800bddffcfa"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

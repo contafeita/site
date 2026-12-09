@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLT vs PJ 2026 — vale a pena virar PJ? — ContaFeita</title>
+  <meta name="description" content="Compare CLT e PJ em 2026: salário líquido com 13º, férias e FGTS contra MEI ou Simples Nacional, com ponto de equilíbrio e memória de cálculo.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O que é o ponto de equilíbrio entre CLT e PJ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É o faturamento mensal a partir do qual o que sobra como PJ empata com o total que você recebe como CLT, somando salário líquido, 13º, férias e FGTS. Abaixo desse valor, o CLT paga mais; acima dele, o PJ passa a pagar mais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto custa o MEI por mês em 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O MEI paga só o DAS mensal: R$ 86,05 para prestação de serviços, R$ 82,05 para comércio ou indústria e R$ 87,05 para comércio e serviços. O teto de faturamento do MEI é de R$ 81.000 por ano."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que é o Fator R no Simples Nacional?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É a regra que decide o anexo do Simples Nacional: se o pró-labore e a folha somam 28% ou mais do faturamento, a empresa cai no Anexo III, com alíquota inicial de 6%. Abaixo de 28%, cai no Anexo V, com alíquota inicial de 15,5% na primeira faixa, até R$ 180.000 de faturamento anual."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O pró-labore paga INSS e Imposto de Renda?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim: o pró-labore paga INSS de 11% e Imposto de Renda pela tabela progressiva, como um salário. O restante do faturamento, depois de impostos e custos, é lucro distribuído, isento de Imposto de Renda até R$ 50.000 por mês por empresa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Virando PJ, eu perco algum direito?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim, o PJ não tem 13º, férias remuneradas, FGTS nem seguro-desemprego, e perde benefícios que o CLT pode ter, como plano de saúde e vale-refeição. Em troca, ganha flexibilidade, mas arca com contador, impostos e a falta dessa rede de proteção."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpf7qli8iq");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Conta<span>Feita</span></a>
+      <nav class="site-nav" aria-label="Calculadoras">
+        <a href="../salario-liquido/">Salário líquido</a>
+        <a href="../clt-vs-pj/" aria-current="page">CLT vs PJ</a>
+        <a href="../rescisao/">Rescisão</a>
+        <a href="../ferias-13/">Férias + 13º</a>
+        <a href="../salario-minimo/">Salário mínimo</a>
+        <a href="../seguro-desemprego/">Seguro-desemprego</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">Calculadora · decisão</p>
+      <h1>CLT vs PJ — vale a pena virar PJ?</h1>
+      <p class="lead">Compare o que você recebe como CLT (salário líquido + 13º + férias + FGTS) com o que sobraria como PJ no MEI ou no Simples Nacional — e descubra a partir de qual faturamento o PJ empata.</p>
+    </section>
+
+    <form class="card" id="form" novalidate>
+      <div class="grid-2">
+        <div class="field">
+          <label for="bruto">Salário bruto CLT (mensal)</label>
+          <input type="text" id="bruto" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5.000,00" aria-describedby="err-bruto">
+          <p class="field-error" id="err-bruto" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="faturamento">Faturamento PJ (mensal)</label>
+          <input type="text" id="faturamento" inputmode="decimal" autocomplete="off" placeholder="Ex.: 8.000,00" aria-describedby="err-fat">
+          <p class="field-error" id="err-fat" role="alert"></p>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Regime do PJ</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="regime" value="mei" checked> MEI</label>
+          <label><input type="radio" name="regime" value="simples"> Simples Nacional (ME/EPP)</label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="campo-atividade">
+        <label for="atividade">Atividade do MEI</label>
+        <select id="atividade">
+          <option value="servicos">Prestação de serviços — DAS R$ 86,05/mês</option>
+          <option value="comercio">Comércio ou indústria — DAS R$ 82,05/mês</option>
+          <option value="ambos">Comércio e serviços — DAS R$ 87,05/mês</option>
+        </select>
+      </div>
+
+      <div class="field" id="campo-prolabore" hidden>
+        <label for="prolabore">Pró-labore mensal (Simples) <span class="hint">mínimo de 1 salário mínimo (R$ 1.621)</span></label>
+        <input type="text" id="prolabore" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3.000,00" aria-describedby="err-pl">
+        <p class="field-error" id="err-pl" role="alert"></p>
+        <p class="small muted">O pró-labore paga INSS de 11% e IR pela tabela. O restante do faturamento, depois de impostos e custos, é lucro distribuído (isento de IR até R$ 50.000/mês por empresa).</p>
+      </div>
+
+      <div class="field">
+        <label for="contador">Contador mensal (PJ) <span class="hint">coloque 0 se não tiver</span></label>
+        <input type="text" id="contador" inputmode="decimal" autocomplete="off" placeholder="Ex.: 300,00" aria-describedby="err-cont">
+        <p class="field-error" id="err-cont" role="alert"></p>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit">Comparar CLT e PJ</button>
+      </div>
+    </form>
+
+    <section class="result" id="resultado" aria-live="polite">
+      <div class="result-hero" id="hero">
+        <p class="label">Veredito</p>
+        <p class="verdict" id="r-veredito">—</p>
+        <p class="sub" id="r-sub">—</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Lado a lado — por mês</h2>
+        <table class="lines">
+          <tbody id="tabela"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Memória de cálculo</h2>
+        <div class="memoria"><ol id="memoria"></ol></div>
+        <div id="avisos"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="btn-link">Copiar link desta comparação</button>
+          <button type="button" class="btn-secondary" id="btn-print">Imprimir / salvar em PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>O que esta comparação não inclui.</strong> Como CLT você pode ter plano de saúde, vale-refeição, seguro-desemprego e estabilidade — benefícios que valem dinheiro e não entram na conta. Como PJ você ganha flexibilidade, mas arca com contador, impostos e a falta de rede de proteção. Use o resultado como ponto de partida, não como decisão final.
+    </div>
+
+    <div class="disclaimer">
+      <strong>Estimativa, não aconselhamento.</strong> Simples Nacional calculado na 1ª faixa (faturamento anual até R$ 180.000) e sem considerar ISS/ICMS retidos, benefícios, férias remuneradas do PJ ou custos operacionais. A ContaFeita não presta consultoria jurídica ou contábil.
+    </div>
+
+    <section>
+      <h2>Perguntas frequentes</h2>
+      <details class="tabela">
+        <summary>O que é o ponto de equilíbrio entre CLT e PJ?</summary>
+        <p>É o faturamento mensal a partir do qual o que sobra como PJ empata com o total que você recebe como CLT, somando salário líquido, 13º, férias e FGTS. Abaixo desse valor, o CLT paga mais; acima dele, o PJ passa a pagar mais.</p>
+      </details>
+      <details class="tabela">
+        <summary>Quanto custa o MEI por mês em 2026?</summary>
+        <p>O MEI paga só o DAS mensal: R$ 86,05 para prestação de serviços, R$ 82,05 para comércio ou indústria e R$ 87,05 para comércio e serviços. O teto de faturamento do MEI é de R$ 81.000 por ano.</p>
+      </details>
+      <details class="tabela">
+        <summary>O que é o Fator R no Simples Nacional?</summary>
+        <p>É a regra que decide o anexo do Simples Nacional: se o pró-labore e a folha somam 28% ou mais do faturamento, a empresa cai no Anexo III, com alíquota inicial de 6%. Abaixo de 28%, cai no Anexo V, com alíquota inicial de 15,5% na primeira faixa, até R$ 180.000 de faturamento anual.</p>
+      </details>
+      <details class="tabela">
+        <summary>O pró-labore paga INSS e Imposto de Renda?</summary>
+        <p>Sim: o pró-labore paga INSS de 11% e Imposto de Renda pela tabela progressiva, como um salário. O restante do faturamento, depois de impostos e custos, é lucro distribuído, isento de Imposto de Renda até R$ 50.000 por mês por empresa.</p>
+      </details>
+      <details class="tabela">
+        <summary>Virando PJ, eu perco algum direito?</summary>
+        <p>Sim, o PJ não tem 13º, férias remuneradas, FGTS nem seguro-desemprego, e perde benefícios que o CLT pode ter, como plano de saúde e vale-refeição. Em troca, ganha flexibilidade, mas arca com contador, impostos e a falta dessa rede de proteção.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Fontes</h2>
+      <ul class="fontes">
+        <li>CLT — INSS (Portaria MPS/MF nº 13/2026) e IR (Lei nº 15.270/2025; Receita Federal, <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026">Tributação de 2026</a>).</li>
+        <li>MEI — LC nº 123/2006, art. 18-A: DAS 2026 de R$ 82,05 / R$ 86,05 / R$ 87,05; teto de R$ 81.000/ano.</li>
+        <li>Simples Nacional — LC nº 123/2006, Anexos III (6%) e V (15,5%), 1ª faixa; Fator R (art. 18, § 5º-C): pró-labore e folha ≥ 28% do faturamento levam ao Anexo III.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>ContaFeita</strong> — calculadoras trabalhistas e financeiras para CLT e MEI. Tabelas 2026.</p>
+      <p class="small">Os cálculos são feitos no seu navegador; seus valores não são enviados nem armazenados. O uso das páginas é medido de forma anônima (Microsoft Clarity).</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/engine.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/clt-pj.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "343d4d7bbc4f4754a0646800bddffcfa"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

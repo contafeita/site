@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rescisão 2026 — quanto vou receber? — ContaFeita</title>
+  <meta name="description" content="Calcule a rescisão 2026: saldo de salário, aviso prévio, 13º e férias proporcionais, multa do FGTS e total a receber, por motivo de saída. Com memória de cálculo.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O que eu recebo na rescisão sem justa causa?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Saldo de salário dos dias trabalhados no mês da saída, aviso prévio, 13º proporcional e férias proporcionais com o terço, além de férias vencidas se houver. Você também saca o saldo do FGTS com a multa de 40% sobre o saldo, e pode ter direito ao seguro-desemprego."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como funciona o aviso prévio proporcional?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "São 30 dias mais 3 dias por ano completo de casa, até o limite de 90 dias (Lei nº 12.506/2011). O aviso pode ser trabalhado ou indenizado, quando a empresa paga o valor sem exigir o trabalho."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual a diferença entre pedido de demissão e acordo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No pedido de demissão não há aviso prévio indenizado, multa do FGTS nem saque do FGTS. No acordo (art. 484-A da CLT), a multa do FGTS é de 20% em vez de 40% e parte das verbas é reduzida, e também não há direito ao seguro-desemprego."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Férias vencidas não gozadas são pagas em dobro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim: férias vencidas há mais de 12 meses sem gozo são pagas em dobro, pelo art. 137 da CLT. Férias vencidas dentro do prazo são pagas pelo valor normal, com o terço."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "A multa do FGTS é paga direto na minha conta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não: a multa de 40% (ou 20% no acordo) é depositada na sua conta do FGTS e sacada junto com o saldo. Por isso a calculadora mostra a multa separada do total que a empresa paga direto a você."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que é a regra dos 15 dias na rescisão?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fração igual ou superior a 15 dias trabalhados no mês conta como um mês cheio para o 13º proporcional e para as férias proporcionais. É essa regra que define quantos doze avos você recebe de cada verba."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpf7qli8iq");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Conta<span>Feita</span></a>
+      <nav class="site-nav" aria-label="Calculadoras">
+        <a href="../salario-liquido/">Salário líquido</a>
+        <a href="../clt-vs-pj/">CLT vs PJ</a>
+        <a href="../rescisao/" aria-current="page">Rescisão</a>
+        <a href="../ferias-13/">Férias + 13º</a>
+        <a href="../salario-minimo/">Salário mínimo</a>
+        <a href="../seguro-desemprego/">Seguro-desemprego</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">Calculadora · desligamento</p>
+      <h1>Rescisão — quanto vou receber?</h1>
+      <p class="lead">Saldo de salário, aviso prévio, 13º e férias proporcionais, multa do FGTS: o valor da rescisão depende do motivo da saída e do tempo de casa. Preencha e confira a conta.</p>
+    </section>
+
+    <form class="card" id="form" novalidate>
+      <div class="grid-2">
+        <div class="field">
+          <label for="bruto">Último salário bruto mensal</label>
+          <input type="text" id="bruto" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3.000,00" aria-describedby="err-bruto">
+          <p class="field-error" id="err-bruto" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="dias">Dias trabalhados no mês da saída</label>
+          <input type="number" id="dias" min="0" max="31" step="1" value="15" aria-describedby="err-dias">
+          <p class="field-error" id="err-dias" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="admissao">Data de admissão</label>
+          <input type="date" id="admissao" aria-describedby="err-adm">
+          <p class="field-error" id="err-adm" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="desligamento">Data de desligamento</label>
+          <input type="date" id="desligamento" aria-describedby="err-des">
+          <p class="field-error" id="err-des" role="alert"></p>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Motivo da saída</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="motivo" value="sem-justa-causa" checked> Dispensa sem justa causa</label>
+          <label><input type="radio" name="motivo" value="pedido"> Pedido de demissão</label>
+          <label><input type="radio" name="motivo" value="acordo"> Acordo (art. 484-A)</label>
+          <label><input type="radio" name="motivo" value="justa-causa"> Justa causa</label>
+        </div>
+      </fieldset>
+
+      <fieldset id="campo-aviso">
+        <legend>Aviso prévio</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="aviso" value="indenizado" checked> Indenizado (recebo sem trabalhar)</label>
+          <label><input type="radio" name="aviso" value="trabalhado"> Trabalhado</label>
+          <label><input type="radio" name="aviso" value="dispensado"> Dispensado / sem aviso</label>
+        </div>
+        <p class="small muted" id="aviso-nota">30 dias + 3 dias por ano completo de casa, até 90 dias (Lei nº 12.506/2011).</p>
+      </fieldset>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="fgts">Saldo do FGTS <span class="hint">(veja no app FGTS)</span></label>
+          <input type="text" id="fgts" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5.000,00" aria-describedby="err-fgts">
+          <p class="field-error" id="err-fgts" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="ferias-vencidas">Períodos de férias vencidas não gozadas</label>
+          <input type="number" id="ferias-vencidas" min="0" max="5" step="1" value="0">
+        </div>
+      </div>
+      <div class="field check-row" id="campo-dobro">
+        <label><input type="checkbox" id="ferias-dobro"> Férias vencidas há mais de 12 meses sem gozo (pagamento em dobro, art. 137 da CLT)</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit">Calcular rescisão</button>
+      </div>
+    </form>
+
+    <section class="result" id="resultado" aria-live="polite">
+      <div class="result-hero">
+        <p class="label" id="r-rotulo">Total a receber</p>
+        <p class="big num" id="r-total">—</p>
+        <p class="sub" id="r-sub">—</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Verbas rescisórias</h2>
+        <table class="lines">
+          <tbody id="tabela"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Memória de cálculo</h2>
+        <div class="memoria"><ol id="memoria"></ol></div>
+        <div id="avisos"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="btn-link">Copiar link deste cálculo</button>
+          <button type="button" class="btn-secondary" id="btn-print">Imprimir / salvar em PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Seguro-desemprego não entra aqui.</strong> Quem é dispensado sem justa causa pode ter direito ao seguro-desemprego, pago pelo governo em parcelas — o valor e a quantidade de parcelas dependem do salário e do tempo trabalhado, e o pedido é feito no app Carteira de Trabalho Digital. Esta calculadora cobre só o que a empresa paga na rescisão.
+    </div>
+
+    <div class="disclaimer">
+      <strong>Estimativa, não aconselhamento.</strong> Regras mais comuns da CLT. Casos com horas extras habituais, comissões, adicionais, estabilidade, aviso trabalhado com redução de jornada ou acordo individual podem mudar os valores. A ContaFeita não presta consultoria jurídica ou contábil.
+    </div>
+
+    <section>
+      <h2>Perguntas frequentes</h2>
+      <details class="tabela">
+        <summary>O que eu recebo na rescisão sem justa causa?</summary>
+        <p>Saldo de salário dos dias trabalhados no mês da saída, aviso prévio, 13º proporcional e férias proporcionais com o terço, além de férias vencidas se houver. Você também saca o saldo do FGTS com a multa de 40% sobre o saldo, e pode ter direito ao seguro-desemprego.</p>
+      </details>
+      <details class="tabela">
+        <summary>Como funciona o aviso prévio proporcional?</summary>
+        <p>São 30 dias mais 3 dias por ano completo de casa, até o limite de 90 dias (Lei nº 12.506/2011). O aviso pode ser trabalhado ou indenizado, quando a empresa paga o valor sem exigir o trabalho.</p>
+      </details>
+      <details class="tabela">
+        <summary>Qual a diferença entre pedido de demissão e acordo?</summary>
+        <p>No pedido de demissão não há aviso prévio indenizado, multa do FGTS nem saque do FGTS. No acordo (art. 484-A da CLT), a multa do FGTS é de 20% em vez de 40% e parte das verbas é reduzida, e também não há direito ao seguro-desemprego.</p>
+      </details>
+      <details class="tabela">
+        <summary>Férias vencidas não gozadas são pagas em dobro?</summary>
+        <p>Sim: férias vencidas há mais de 12 meses sem gozo são pagas em dobro, pelo art. 137 da CLT. Férias vencidas dentro do prazo são pagas pelo valor normal, com o terço.</p>
+      </details>
+      <details class="tabela">
+        <summary>A multa do FGTS é paga direto na minha conta?</summary>
+        <p>Não: a multa de 40% (ou 20% no acordo) é depositada na sua conta do FGTS e sacada junto com o saldo. Por isso a calculadora mostra a multa separada do total que a empresa paga direto a você.</p>
+      </details>
+      <details class="tabela">
+        <summary>O que é a regra dos 15 dias na rescisão?</summary>
+        <p>Fração igual ou superior a 15 dias trabalhados no mês conta como um mês cheio para o 13º proporcional e para as férias proporcionais. É essa regra que define quantos doze avos você recebe de cada verba.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Fontes</h2>
+      <ul class="fontes">
+        <li>CLT, arts. 146 (férias proporcionais), 137 (férias em dobro), 477 e 484-A (acordo, multa de 20%); Lei nº 4.090/1962 (13º proporcional); Lei nº 12.506/2011 (aviso prévio proporcional); Lei nº 8.036/1990, art. 18 (multa de 40% do FGTS).</li>
+        <li>INSS (Portaria MPS/MF nº 13/2026) e IR (Lei nº 15.270/2025; Receita Federal, <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026">Tributação de 2026</a>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>ContaFeita</strong> — calculadoras trabalhistas e financeiras para CLT e MEI. Tabelas 2026.</p>
+      <p class="small">Os cálculos são feitos no seu navegador; seus valores não são enviados nem armazenados. O uso das páginas é medido de forma anônima (Microsoft Clarity).</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/engine.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/rescisao.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "343d4d7bbc4f4754a0646800bddffcfa"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salário Líquido CLT 2026 — ContaFeita</title>
+  <meta name="description" content="Calcule o salário líquido CLT 2026: INSS progressivo, Imposto de Renda com o redutor da Lei 15.270/2025 e FGTS. Com memória de cálculo passo a passo e fontes oficiais.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Como o INSS é calculado em 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O INSS é progressivo: cada faixa do salário paga a sua alíquota — 7,5% até R$ 1.621,00; 9% de R$ 1.621,01 a R$ 2.902,84; 12% de R$ 2.902,85 a R$ 4.354,27; e 14% de R$ 4.354,28 a R$ 8.475,55. Acima do teto de R$ 8.475,55, o desconto para em R$ 988,09 por mês. As alíquotas são da Portaria MPS/MF nº 13/2026."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quando eu não pago Imposto de Renda?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Com o redutor da Lei nº 15.270/2025, quem tem rendimento mensal de até R$ 5.000 não paga Imposto de Renda. Entre R$ 5.000,01 e R$ 7.350,00 a redução diminui até zerar, e acima de R$ 7.350,00 não há redução. A base de cálculo usa a menor opção entre as deduções legais e o desconto simplificado mensal de R$ 607,20."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Dependentes reduzem o Imposto de Renda?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim: cada dependente reduz a base de cálculo do Imposto de Renda em R$ 189,59. A calculadora compara as deduções legais (INSS mais dependentes) com o desconto simplificado mensal de R$ 607,20 e usa a opção mais vantajosa para você."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Falta injustificada desconta quanto do salário?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cada falta injustificada desconta 1/30 do salário e faz perder o descanso semanal remunerado daquela semana (Lei nº 605/1949). Com um bruto de R$ 5.000, uma falta mais um DSR perdido descontam R$ 333,33 do mês. Faltas justificadas, como as de atestado, não descontam."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O FGTS desconta do meu salário?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. O FGTS é de 8% sobre a remuneração e é pago pela empresa, sem descontar do salário. O valor aparece na calculadora só para você saber quanto vai para a sua conta do FGTS."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Por que o resultado pode diferir do holerite em centavos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cada desconto é truncado ao centavo e o líquido é calculado a partir dos valores exibidos, para a conta sempre fechar na soma. Dependendo do arredondamento usado pelo empregador, o holerite pode diferir em R$ 0,01."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpf7qli8iq");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Conta<span>Feita</span></a>
+      <nav class="site-nav" aria-label="Calculadoras">
+        <a href="../salario-liquido/" aria-current="page">Salário líquido</a>
+        <a href="../clt-vs-pj/">CLT vs PJ</a>
+        <a href="../rescisao/">Rescisão</a>
+        <a href="../ferias-13/">Férias + 13º</a>
+        <a href="../salario-minimo/">Salário mínimo</a>
+        <a href="../seguro-desemprego/">Seguro-desemprego</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">Calculadora · tabelas 2026</p>
+      <h1>Salário Líquido CLT 2026</h1>
+      <p class="lead">Digite o salário bruto e descubra quanto cai na conta depois de INSS e Imposto de Renda — e quanto vai para o FGTS. A conta aparece inteira, passo a passo.</p>
+    </section>
+
+    <form class="card" id="form" novalidate>
+      <div class="grid-2">
+        <div class="field">
+          <label for="bruto">Salário bruto mensal</label>
+          <input type="text" id="bruto" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5.000,00" aria-describedby="err-bruto">
+          <p class="field-error" id="err-bruto" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="dependentes">Dependentes no IR <span class="hint">(R$ 189,59 cada)</span></label>
+          <input type="number" id="dependentes" min="0" max="20" step="1" value="0" aria-describedby="err-dep">
+          <p class="field-error" id="err-dep" role="alert"></p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="faltas">Faltas injustificadas no mês <span class="hint">(dias)</span></label>
+          <input type="number" id="faltas" min="0" max="30" step="1" value="0" aria-describedby="err-faltas">
+          <p class="field-error" id="err-faltas" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="dsr">DSRs perdidos <span class="hint">(dias de descanso)</span></label>
+          <input type="number" id="dsr" min="0" max="5" step="1" value="0" aria-describedby="err-dsr">
+          <p class="field-error" id="err-dsr" role="alert"></p>
+        </div>
+      </div>
+      <p class="small muted">Falta injustificada desconta o dia (salário ÷ 30) e faz perder o descanso semanal remunerado daquela semana — por isso falta na sexta "pega" o fim de semana: o domingo também é descontado. O campo DSR já vem preenchido com 1 dia por falta (até 4 no mês); ajuste se as faltas caíram na mesma semana ou se houve feriado no meio. Faltas justificadas (atestado, CLT art. 473) não descontam.</p>
+      <div class="btn-row">
+        <button type="submit">Calcular salário líquido</button>
+      </div>
+      <p class="small muted" style="margin-top:12px">Sem horas extras, adicionais ou outros descontos (vale-transporte, plano de saúde, pensão). Além de INSS e IR, o cálculo inclui o desconto de faltas, quando informado.</p>
+    </form>
+
+    <section class="result" id="resultado" aria-live="polite">
+      <div class="result-hero">
+        <p class="label">Salário líquido mensal</p>
+        <p class="big num" id="r-liquido">—</p>
+        <p class="sub" id="r-sub">—</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Resumo do mês</h2>
+        <table class="lines">
+          <tbody>
+            <tr><td>Salário bruto</td><td class="num" id="t-bruto">—</td></tr>
+            <tr id="row-faltas" hidden><td>Faltas injustificadas <span class="muted" id="t-faltas-det"></span></td><td class="num neg" id="t-faltas">—</td></tr>
+            <tr id="row-base" hidden><td>Remuneração do mês (base de INSS e IR)</td><td class="num" id="t-base">—</td></tr>
+            <tr><td>INSS <span class="muted" id="t-inss-aliq"></span></td><td class="num neg" id="t-inss">—</td></tr>
+            <tr><td>Imposto de Renda <span class="muted" id="t-ir-aliq"></span></td><td class="num neg" id="t-ir">—</td></tr>
+            <tr class="total"><td>Salário líquido</td><td class="num" id="t-liquido">—</td></tr>
+            <tr><td>FGTS (8% — pago pela empresa, não desconta do salário)</td><td class="num" id="t-fgts">—</td></tr>
+            <tr><td>Custo do 13º e das férias por mês (provisão)</td><td class="num" id="t-provisao">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Memória de cálculo</h2>
+        <div class="memoria">
+          <ol id="memoria"></ol>
+        </div>
+        <details class="tabela">
+          <summary>Tabela do INSS 2026 — alíquotas progressivas (Portaria MPS/MF nº 13/2026)</summary>
+          <table class="lines">
+            <thead><tr><th>Salário de contribuição</th><th>Alíquota</th></tr></thead>
+            <tbody>
+              <tr><td>Até R$ 1.621,00</td><td class="num">7,5%</td></tr>
+              <tr><td>De R$ 1.621,01 a R$ 2.902,84</td><td class="num">9%</td></tr>
+              <tr><td>De R$ 2.902,85 a R$ 4.354,27</td><td class="num">12%</td></tr>
+              <tr><td>De R$ 4.354,28 a R$ 8.475,55</td><td class="num">14%</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted">O desconto é progressivo: cada faixa do salário paga a sua alíquota. Acima do teto de R$ 8.475,55 o desconto para em R$ 988,09 por mês.</p>
+        </details>
+        <details class="tabela">
+          <summary>Tabela do Imposto de Renda 2026 — progressiva mensal (Receita Federal)</summary>
+          <table class="lines">
+            <thead><tr><th>Base de cálculo</th><th>Alíquota</th><th>Parcela a deduzir</th></tr></thead>
+            <tbody>
+              <tr><td>Até R$ 2.428,80</td><td class="num">0%</td><td class="num">—</td></tr>
+              <tr><td>De R$ 2.428,81 a R$ 2.826,65</td><td class="num">7,5%</td><td class="num">R$ 182,16</td></tr>
+              <tr><td>De R$ 2.826,66 a R$ 3.751,05</td><td class="num">15%</td><td class="num">R$ 394,16</td></tr>
+              <tr><td>De R$ 3.751,06 a R$ 4.664,68</td><td class="num">22,5%</td><td class="num">R$ 675,49</td></tr>
+              <tr><td>Acima de R$ 4.664,68</td><td class="num">27,5%</td><td class="num">R$ 908,73</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted">Depois do cálculo pela tabela, aplica-se o redutor da Lei nº 15.270/2025: imposto zero até R$ 5.000 de rendimento mensal; redução decrescente até R$ 7.350.</p>
+        </details>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="btn-share" disabled>Compartilhar resultado</button>
+          <button type="button" class="btn-secondary" id="btn-imagem" disabled>Baixar imagem do resultado</button>
+          <button type="button" class="btn-secondary" id="btn-link">Copiar link deste cálculo</button>
+          <button type="button" class="btn-secondary" id="btn-print">Imprimir / salvar em PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Estimativa, não aconselhamento.</strong> Resultado calculado com as tabelas oficiais de 2026. O holerite pode diferir em centavos por arredondamento e por outros descontos ou adicionais do seu caso. A ContaFeita não presta consultoria jurídica ou contábil.
+    </div>
+
+    <section>
+      <h2>Perguntas frequentes</h2>
+      <details class="tabela">
+        <summary>Como o INSS é calculado em 2026?</summary>
+        <p>O INSS é progressivo: cada faixa do salário paga a sua alíquota — 7,5% até R$ 1.621,00; 9% de R$ 1.621,01 a R$ 2.902,84; 12% de R$ 2.902,85 a R$ 4.354,27; e 14% de R$ 4.354,28 a R$ 8.475,55. Acima do teto de R$ 8.475,55, o desconto para em R$ 988,09 por mês. As alíquotas são da Portaria MPS/MF nº 13/2026.</p>
+      </details>
+      <details class="tabela">
+        <summary>Quando eu não pago Imposto de Renda?</summary>
+        <p>Com o redutor da Lei nº 15.270/2025, quem tem rendimento mensal de até R$ 5.000 não paga Imposto de Renda. Entre R$ 5.000,01 e R$ 7.350,00 a redução diminui até zerar, e acima de R$ 7.350,00 não há redução. A base de cálculo usa a menor opção entre as deduções legais e o desconto simplificado mensal de R$ 607,20.</p>
+      </details>
+      <details class="tabela">
+        <summary>Dependentes reduzem o Imposto de Renda?</summary>
+        <p>Sim: cada dependente reduz a base de cálculo do Imposto de Renda em R$ 189,59. A calculadora compara as deduções legais (INSS mais dependentes) com o desconto simplificado mensal de R$ 607,20 e usa a opção mais vantajosa para você.</p>
+      </details>
+      <details class="tabela">
+        <summary>Falta injustificada desconta quanto do salário?</summary>
+        <p>Cada falta injustificada desconta 1/30 do salário e faz perder o descanso semanal remunerado daquela semana (Lei nº 605/1949). Com um bruto de R$ 5.000, uma falta mais um DSR perdido descontam R$ 333,33 do mês. Faltas justificadas, como as de atestado, não descontam.</p>
+      </details>
+      <details class="tabela">
+        <summary>O FGTS desconta do meu salário?</summary>
+        <p>Não. O FGTS é de 8% sobre a remuneração e é pago pela empresa, sem descontar do salário. O valor aparece na calculadora só para você saber quanto vai para a sua conta do FGTS.</p>
+      </details>
+      <details class="tabela">
+        <summary>Por que o resultado pode diferir do holerite em centavos?</summary>
+        <p>Cada desconto é truncado ao centavo e o líquido é calculado a partir dos valores exibidos, para a conta sempre fechar na soma. Dependendo do arredondamento usado pelo empregador, o holerite pode diferir em R$ 0,01.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Fontes</h2>
+      <ul class="fontes">
+        <li>INSS — Portaria Interministerial MPS/MF nº 13, de 09/01/2026: <a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/tabela-de-contribuicao-mensal">tabela de contribuição mensal (gov.br)</a>.</li>
+        <li>IR — Lei nº 15.270, de 26/11/2025 (redutor mensal): <a href="https://normas.leg.br/?urn=urn:lex:br:federal:lei:2025-11-26;15270">texto oficial</a>.</li>
+        <li>IR — Receita Federal, <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026">Tributação de 2026</a> e <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025">Exemplos de aplicação da Lei 15.270/2025</a>.</li>
+      </ul>
+      <p class="small muted">Regra de arredondamento: cada desconto é truncado ao centavo e o líquido é calculado a partir dos valores exibidos, para a conta sempre fechar. Veja o relatório de testes em <span class="num">TESTES.md</span> no código-fonte.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>ContaFeita</strong> — calculadoras trabalhistas e financeiras para CLT e MEI. Tabelas 2026.</p>
+      <p class="small">Os cálculos são feitos no seu navegador; seus valores não são enviados nem armazenados. O uso das páginas é medido de forma anônima (Microsoft Clarity).</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/engine.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/salario.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "343d4d7bbc4f4754a0646800bddffcfa"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
